@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finova Aegis — Enterprise-grade real-time ML-powered money mule detection and network intelligence platform">
+  <title>Finova Aegis</title>
+  <link rel="stylesheet" href="/static/styles.css?v=7">
+</head>
+<body>
+
+<div id="app">
+  <!-- ═══ HEADER ═══ -->
+  <header id="header" class="glass-panel">
+    <span class="brand-sentinel">FINOVA AEGIS</span>
+
+    <div class="header-spacer"></div>
+
+    <div class="status-pill disconnected" id="status-pill">
+      <div class="status-dot"></div>
+      <span id="status-text">DISCONNECTED</span>
+    </div>
+
+    <div class="session-badge" id="session-badge">
+      <div class="session-dot"></div>
+      <span class="session-label">SESSION</span>
+      <span class="session-id" id="session-id">SES-0000</span>
+    </div>
+
+    <button class="ctrl-btn header-btn ml-metrics-btn" id="btn-ml-metrics">⛭ ML METRICS</button>
+
+    <div class="attack-counter" id="attack-counter">
+      <span class="attack-counter-current" id="atk-current">0</span>
+      <span class="attack-counter-total">/ 10</span>
+      <span class="attack-counter-label">ATTACKS</span>
+    </div>
+
+    <div class="header-clock" id="header-clock">00:00:00</div>
+
+    <div class="threat-bar-container">
+      <div class="threat-bar" id="threat-bar"></div>
+      <span class="threat-label" id="threat-label">THREAT: LOW</span>
+    </div>
+  </header>
+
+  <!-- ═══ LEFT PANEL — ATTACK REGISTRY ═══ -->
+  <aside id="left-panel">
+    <div class="panel-header">
+      <div class="panel-title">DETECTED ATTACKS</div>
+      <div class="panel-divider"></div>
+      <div class="panel-stats">
+        <span id="active-attacks">0</span> ACTIVE
+        <span id="resolved-attacks">0</span> RESOLVED
+      </div>
+    </div>
+    <div class="attack-list" id="attack-list"></div>
+  </aside>
+
+  <!-- ═══ CENTER — D3 GRAPH CANVAS ═══ -->
+  <main id="center-panel">
+    <!-- SVG Graph -->
+    <svg id="graph-svg">
+      <defs>
+        <filter id="glow-cyan">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2563EB" flood-opacity="0.15"/>
+        </filter>
+        <filter id="glow-red">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#DC2626" flood-opacity="0.2"/>
+        </filter>
+        <filter id="glow-white">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#94A3B8" flood-opacity="0.1"/>
+        </filter>
+        <filter id="glow-amber">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#D97706" flood-opacity="0.15"/>
+        </filter>
+        <filter id="glow-green">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#059669" flood-opacity="0.15"/>
+        </filter>
+        <filter id="glow-purple">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.1"/>
+        </filter>
+        <!-- Marker for arrows -->
+        <marker id="arrow" viewBox="0 0 10 6" refX="10" refY="3"
+                markerWidth="8" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0,0 L10,3 L0,6" fill="#CBD5E1"/>
+        </marker>
+      </defs>
+      <g id="layer-hulls"></g>
+      <g id="layer-edges"></g>
+      <g id="layer-nodes"></g>
+      <g id="layer-labels"></g>
+      <g id="layer-pulse-rings"></g>
+    </svg>
+
+    <!-- Graph Overlay Badges -->
+    <div class="graph-badges">
+      <div class="graph-badge"><span>NODES</span><span class="graph-badge-value" id="badge-nodes">0</span></div>
+      <div class="graph-badge"><span>EDGES</span><span class="graph-badge-value" id="badge-edges">0</span></div>
+      <div class="graph-badge"><span>CLUST</span><span class="graph-badge-value" id="badge-clusters">0</span></div>
+      <div class="graph-badge"><span>PHASE</span><span class="graph-badge-value" id="badge-phase">IDLE</span></div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alert-banner">
+      <div class="alert-blink" id="alert-blink"></div>
+      <span class="alert-text" id="alert-text"></span>
+      <button class="alert-dismiss" id="alert-dismiss">&times;</button>
+    </div>
+
+    <!-- Node Tooltip -->
+    <div class="node-tooltip" id="node-tooltip">
+      <div class="tooltip-header">
+        <span class="tooltip-id" id="tip-id"></span>
+        <span class="tooltip-state-badge" id="tip-state"></span>
+      </div>
+      <div class="tooltip-divider"></div>
+      <div class="tooltip-row"><span class="tooltip-label">TRANSACTIONS</span><span class="tooltip-value" id="tip-txns"></span></div>
+      <div class="tooltip-row"><span class="tooltip-label">RISK SCORE</span><span class="tooltip-value" id="tip-score"></span></div>
+      <div class="tooltip-attacks" id="tip-attacks"></div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar" id="controls-bar">
+      <button class="ctrl-btn primary" id="btn-trigger" title="Trigger next attack"><svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>TRIGGER</button>
+      <button class="ctrl-btn" id="btn-auto" title="Auto-play demo"><svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>AUTO</button>
+      <div class="ctrl-divider"></div>
+      <button class="ctrl-btn" id="btn-pause" title="Pause simulation"><svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>PAUSE</button>
+      <button class="ctrl-btn danger" id="btn-reset" title="Reset state"><svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>RESET</button>
+      <div class="ctrl-divider"></div>
+      <button class="ctrl-btn hidden" id="btn-export" title="Export SAR report"><svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>EXPORT</button>
+    </div>
+  </main>
+
+  <!-- ═══ RIGHT PANEL — METRICS + INTEL ═══ -->
+  <aside id="right-panel">
+    <div id="overview-section">
+      <div class="metrics-section">
+        <div class="metric-grid">
+          <div class="metric-card" id="mc-txns">
+            <div class="metric-value" id="mv-txns">0</div>
+            <div class="metric-label">TXNS</div>
+          </div>
+          <div class="metric-card" id="mc-suspects">
+            <div class="metric-value" id="mv-suspects">0</div>
+            <div class="metric-label">SUSPECTS</div>
+          </div>
+          <div class="metric-card" id="mc-mules">
+            <div class="metric-value" id="mv-mules">0</div>
+            <div class="metric-label">MULES</div>
+          </div>
+          <div class="metric-card" id="mc-clusters">
+            <div class="metric-value" id="mv-clusters">0</div>
+            <div class="metric-label">CLUSTERS</div>
+          </div>
+          <div class="metric-card" id="mc-amount">
+            <div class="metric-value" id="mv-amount">$0</div>
+            <div class="metric-label">AMOUNT</div>
+          </div>
+          <div class="metric-card" id="mc-alerts">
+            <div class="metric-value" id="mv-alerts">0</div>
+            <div class="metric-label">ALERTS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-section">
+        <div class="risk-header">
+          <span class="risk-title">RISK SCORE</span>
+          <span class="risk-value" id="risk-value">0%</span>
+        </div>
+        <div class="risk-bar" id="risk-bar"></div>
+      </div>
+
+      <div class="intel-section">
+        <div class="intel-header">
+          <div class="intel-title">ML INTELLIGENCE FEED</div>
+        </div>
+        <div class="intel-feed" id="intel-feed"></div>
+      </div>
+    </div>
+
+    <!-- INVESTIGATION SECTION (Hidden by default) -->
+    <div id="investigation-section" class="hidden">
+      <div class="inv-header">
+        <button class="ctrl-btn inv-back-btn" id="btn-inv-back">← BACK TO OVERVIEW</button>
+      </div>
+
+      <div class="inv-role-card">
+        <div class="inv-role-label">TARGET ACCOUNT</div>
+        <div class="inv-node-id" id="inv-node-id">A0000</div>
+        <div class="inv-badges">
+          <span class="inv-role-badge" id="inv-role-badge">ROLE: STANDARD</span>
+          <span class="inv-risk-badge" id="inv-risk-badge">RISK: LOW</span>
+        </div>
+      </div>
+
+      <div class="inv-block">
+        <div class="inv-block-title">SHAP VALUES (EXPLAINABILITY)</div>
+        <div class="shap-container" id="shap-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="inv-block">
+        <div class="inv-block-title">BEHAVIORAL DRIFT</div>
+        <div class="drift-pill" id="drift-pill">
+          <span class="drift-indicator"></span>
+          <span class="drift-text" id="drift-text">STABLE</span>
+        </div>
+      </div>
+
+      <div class="inv-block flex-grow">
+        <div class="inv-block-title">FRAUD HISTORY TIMELINE</div>
+        <div class="timeline-container" id="timeline-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ FILTER BAR ═══ -->
+  <div id="filter-bar">
+    <span class="filter-label">FILTER:</span>
+    <button class="filter-pill active" data-filter="all" id="filter-all">ALL ×<span id="fc-all">0</span></button>
+  </div>
+
+  <!-- Completion banner (replaces filter bar) -->
+  <div class="completion-banner" id="completion-banner">
+    <span class="completion-banner-text">ALL 10 ATTACKS IDENTIFIED — NETWORK FROZEN — REFER TO COMPLIANCE</span>
+  </div>
+
+  <!-- ML DIAGNOSTICS MODAL -->
+  <div class="ml-modal-overlay hidden" id="ml-modal">
+    <div class="ml-modal-content glass-panel">
+      <div class="ml-modal-header">
+        <div class="ml-modal-title">MODEL DIAGNOSTICS</div>
+        <button class="ml-modal-close" id="btn-ml-close">&times;</button>
+      </div>
+
+      <div class="ml-modal-tabs">
+        <button class="ml-tab active" data-target="tab-logic">DETECTION LOGIC</button>
+        <button class="ml-tab" data-target="tab-feature">FEATURE IMPORTANCE</button>
+        <button class="ml-tab" data-target="tab-matrix">CONFUSION MATRIX</button>
+        <button class="ml-tab" data-target="tab-threshold">THRESHOLD HISTORY</button>
+      </div>
+
+      <div class="ml-modal-body">
+        <!-- Tab 1: Detection Logic -->
+        <div class="ml-tab-pane active" id="tab-logic">
+          <div class="logic-row">
+            <span class="logic-label">RULE-BASED DETECTION (KYC / VELOCITY)</span>
+            <div class="logic-status active">ACTIVE</div>
+          </div>
+          <div class="logic-row">
+            <span class="logic-label">EARLY STAGE GNN DETECTION</span>
+            <div class="logic-status active">ACTIVE</div>
+          </div>
+          <div class="logic-row">
+            <span class="logic-label">ENSEMBLE CROSS-CHECK</span>
+            <div class="logic-status active">ACTIVE</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Feature Importance -->
+        <div class="ml-tab-pane" id="tab-feature">
+          <table class="feature-table">
+            <thead>
+              <tr><th>FEATURE</th><th>IMPORTANCE SCORE</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>PageRank (Centrality)</td><td>0.3842</td></tr>
+              <tr><td>Indegree Spike (Velocity)</td><td>0.2915</td></tr>
+              <tr><td>Outdegree (Fan-Out)</td><td>0.1704</td></tr>
+              <tr><td>Amt/Balance Ratio</td><td>0.0891</td></tr>
+              <tr><td>Sub-graph Density</td><td>0.0648</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: Confusion Matrix -->
+        <div class="ml-tab-pane" id="tab-matrix">
+          <div class="matrix-grid">
+            <div class="matrix-cell label-top">PREDICTED NEG</div>
+            <div class="matrix-cell label-top">PREDICTED POS</div>
+            <div class="matrix-cell label-left">ACTUAL NEG</div>
+            <div class="matrix-cell value-true-neg">
+              <span class="matrix-val">TN</span>
+              <span class="matrix-num" id="mat-tn">0</span>
+            </div>
+            <div class="matrix-cell value-false-pos">
+              <span class="matrix-val">FP</span>
+              <span class="matrix-num" id="mat-fp">0</span>
+            </div>
+            <div class="matrix-cell label-left">ACTUAL POS</div>
+            <div class="matrix-cell value-false-neg">
+              <span class="matrix-val">FN</span>
+              <span class="matrix-num" id="mat-fn">0</span>
+            </div>
+            <div class="matrix-cell value-true-pos">
+              <span class="matrix-val">TP</span>
+              <span class="matrix-num" id="mat-tp">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Threshold History -->
+        <div class="ml-tab-pane" id="tab-threshold">
+          <div class="threshold-chart" id="threshold-chart">
+            <span class="chart-placeholder">Threshold History: Conf = 85.0%</span>
+            <svg viewBox="0 0 400 100" class="threshold-svg" preserveAspectRatio="none">
+              <!-- Simple purely illustrative timeline -->
+              <path class="thresh-line" d="M0,50 L50,45 L100,55 L150,30 L200,35 L250,20 L300,10 L350,15 L400,5" fill="none" stroke="#2563EB" stroke-width="2"/>
+              <path class="thresh-fill" d="M0,100 L0,50 L50,45 L100,55 L150,30 L200,35 L250,20 L300,10 L350,15 L400,5 L400,100 Z" fill="url(#blue-gradient)"/>
+              <defs>
+                <linearGradient id="blue-gradient" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(37, 99, 235, 0.2)"/>
+                  <stop offset="100%" stop-color="rgba(37, 99, 235, 0)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D3.js v7 -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="/static/messages.js?v=7"></script>
+<script src="/static/app.js?v=7"></script>
+</body>
+</html>

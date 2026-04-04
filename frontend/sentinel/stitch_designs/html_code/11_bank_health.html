@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AEGIS | System Health &amp; Commands</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdad2",
+                        "on-background": "#e1e2ea",
+                        "on-tertiary": "#621100",
+                        "on-secondary": "#263046",
+                        "inverse-primary": "#006875",
+                        "surface-container": "#1d2025",
+                        "on-tertiary-container": "#eb3700",
+                        "on-secondary-fixed": "#101b30",
+                        "on-primary-container": "#00899a",
+                        "outline-variant": "#45474b",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "surface-tint": "#00daf3",
+                        "surface-container-lowest": "#0b0e13",
+                        "primary-container": "#001417",
+                        "primary": "#00daf3",
+                        "inverse-surface": "#e1e2ea",
+                        "secondary-fixed-dim": "#bbc6e2",
+                        "on-secondary-fixed-variant": "#3c475d",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb4a2",
+                        "surface-dim": "#101319",
+                        "on-primary": "#00363d",
+                        "on-error": "#690005",
+                        "on-surface": "#e1e2ea",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004f58",
+                        "background": "#101319",
+                        "surface-container-high": "#272a30",
+                        "surface-container-low": "#191c21",
+                        "on-secondary-container": "#adb8d3",
+                        "secondary-fixed": "#d7e2ff",
+                        "primary-fixed": "#9cf0ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#001f24",
+                        "surface-variant": "#32353b",
+                        "secondary": "#bbc6e2",
+                        "on-surface-variant": "#c6c6cb",
+                        "secondary-container": "#3e4960",
+                        "inverse-on-surface": "#2d3036",
+                        "tertiary-container": "#290400",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-tertiary-fixed": "#3c0700",
+                        "outline": "#8f9095",
+                        "on-tertiary-fixed-variant": "#8a1d00",
+                        "surface-container-highest": "#32353b",
+                        "surface-bright": "#36393f",
+                        "surface": "#101319"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #101319; }
+        ::-webkit-scrollbar-thumb { background: #00daf3; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl shadow-[0_0_15px_rgba(0,218,243,0.05)] flex justify-between items-center px-6 h-16 w-full border-b border-slate-800/50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold uppercase tracking-widest text-cyan-400 font-['Space_Grotesk'] tracking-tight">AEGIS</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-400 font-mono text-xs uppercase hover:text-cyan-300 hover:bg-white/5 transition-all" href="#">Live Feed</a>
+<a class="text-slate-400 font-mono text-xs uppercase hover:text-cyan-300 hover:bg-white/5 transition-all" href="#">Alerts</a>
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 font-mono text-xs uppercase" href="#">Protocols</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary scale-95 active:opacity-80 transition-all" data-icon="settings">settings</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary scale-95 active:opacity-80 transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-primary scale-95 active:opacity-80 transition-all" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-900 flex flex-col py-4 border-r border-slate-800/50 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<div class="text-[11px] font-mono uppercase text-cyan-400 tracking-wider">NODE_SENTINEL_01</div>
+<div class="text-[9px] font-mono uppercase text-slate-500">Level 4 Clearance</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 font-['Inter'] font-mono uppercase text-[11px] hover:bg-slate-800 hover:text-slate-200 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 font-['Inter'] font-mono uppercase text-[11px] hover:bg-slate-800 hover:text-slate-200 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span> Neural Map
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 font-['Inter'] font-mono uppercase text-[11px] hover:bg-slate-800 hover:text-slate-200 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span> Investigation
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 bg-cyan-400/10 text-cyan-400 border-r-2 border-cyan-400 font-['Inter'] font-mono uppercase text-[11px]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> System Health
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 font-['Inter'] font-mono uppercase text-[11px] hover:bg-slate-800 hover:text-slate-200 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span> Archive
+            </a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full bg-primary py-2 text-on-primary font-mono text-[10px] font-bold tracking-widest hover:shadow-[0_0_10px_#00daf3] transition-all">DEPLOY SCAN</button>
+</div>
+<div class="mt-auto px-6 space-y-2 border-t border-slate-800/50 pt-4">
+<div class="flex items-center gap-2 text-[10px] font-mono text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span> Status: Optimal
+            </div>
+<div class="flex items-center gap-2 text-[10px] font-mono text-slate-500">
+<span class="material-symbols-outlined text-[14px]" data-icon="help">help</span> Support
+            </div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 mt-16 p-6 min-h-[calc(100vh-64px)] grid grid-cols-12 gap-6 bg-surface">
+<!-- Header & Top Metrics -->
+<section class="col-span-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h1 class="text-3xl font-headline font-bold tracking-tight text-on-surface">SYSTEM_HEALTH_PROTOCOL</h1>
+<p class="text-on-surface-variant font-mono text-xs uppercase">Autonomous Fraud Prevention Environment // ACTIVE</p>
+</div>
+<div class="text-right font-mono">
+<div class="text-xs text-slate-500">UPTIME RECORD</div>
+<div class="text-xl text-primary font-bold">142:08:44:12</div>
+</div>
+</div>
+<!-- Core Technical Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-5 border-l-2 border-primary">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">Neural Load (%)</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">24.8</span>
+<span class="text-primary material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span>
+</div>
+<div class="w-full bg-slate-800 h-1 mt-4">
+<div class="bg-primary h-full" style="width: 24.8%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 border-l-2 border-primary">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">CPU Compute Velocity</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">8.4<span class="text-lg text-slate-500"> TFlops</span></span>
+</div>
+<div class="w-full bg-slate-800 h-1 mt-4">
+<div class="bg-primary h-full" style="width: 72%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 border-l-2 border-secondary">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">Buffer Health</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">99.9<span class="text-lg text-slate-500">%</span></span>
+</div>
+<div class="w-full bg-slate-800 h-1 mt-4">
+<div class="bg-secondary h-full" style="width: 99.9%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 border-l-2 border-tertiary">
+<div class="text-[10px] font-mono text-slate-500 uppercase mb-1">Encryption Entropy</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">0.998</span>
+</div>
+<div class="w-full bg-slate-800 h-1 mt-4">
+<div class="bg-tertiary h-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Command Console (Terminal Interface) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-1 relative group">
+<div class="absolute inset-0 border border-primary/10 group-hover:border-primary/30 transition-colors pointer-events-none"></div>
+<div class="bg-surface-container-low p-4 h-[400px] flex flex-col font-mono text-[13px] overflow-hidden">
+<div class="flex items-center gap-2 mb-4 text-slate-500 border-b border-slate-800 pb-2">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+<span>COMMAND_CONSOLE_v4.2.0</span>
+<span class="ml-auto text-[10px]">SESSION_ID: 9823-XQ-SENTINEL</span>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1 text-slate-300">
+<p><span class="text-primary">[INIT]</span> Initializing neural bridge sequence...</p>
+<p><span class="text-secondary">[INFO]</span> Connecting to 12 decentralized nodes...</p>
+<p><span class="text-secondary">[INFO]</span> Auth handshake successful. Clearance Level 4 confirmed.</p>
+<p><span class="text-tertiary">[WARN]</span> Latency spike detected in Singapore Cluster (NODE_SG_04).</p>
+<p><span class="text-primary">[CMD]</span> query --network --active-threats --threshold=0.85</p>
+<p class="pl-4 text-slate-500">Scanning neural patterns...</p>
+<p class="pl-4 text-slate-500">No immediate critical threats detected.</p>
+<p><span class="text-primary">[CMD]</span> system --health --all</p>
+<p class="pl-4 text-slate-400">Total Sentinel Nodes: 12</p>
+<p class="pl-4 text-slate-400">Status: 10 ONLINE, 1 SYNCING, 1 OFFLINE</p>
+<div class="flex gap-2 items-center mt-4">
+<span class="text-primary font-bold">root@aegis:~#</span>
+<span class="w-2 h-4 bg-primary animate-pulse"></span>
+</div>
+</div>
+<div class="mt-4 border-t border-slate-800 pt-3">
+<input class="w-full bg-transparent border-none text-primary focus:ring-0 placeholder:text-slate-700 font-mono" placeholder="Input command or query..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Simulation Module -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container p-6">
+<h2 class="text-sm font-headline font-bold text-on-surface uppercase mb-4 tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+                Simulation Module
+            </h2>
+<p class="text-[11px] text-on-surface-variant font-mono uppercase mb-6">Execute Red Team Attack Vectors</p>
+<div class="space-y-3">
+<button class="w-full p-4 bg-surface-container-high hover:bg-surface-bright transition-all group flex items-center justify-between">
+<div class="text-left">
+<div class="text-xs font-bold text-on-surface">Phishing Ingress</div>
+<div class="text-[10px] text-slate-500 font-mono">Simulate credential harvesting</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-primary" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="w-full p-4 bg-surface-container-high hover:bg-surface-bright transition-all group flex items-center justify-between">
+<div class="text-left">
+<div class="text-xs font-bold text-on-surface">MITM Vector</div>
+<div class="text-[10px] text-slate-500 font-mono">Interception simulation</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-primary" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="w-full p-4 bg-surface-container-high hover:bg-surface-bright transition-all group flex items-center justify-between">
+<div class="text-left">
+<div class="text-xs font-bold text-on-surface">ICMP Smurfing</div>
+<div class="text-[10px] text-slate-500 font-mono">DDoS load testing</div>
+</div>
+<span class="material-symbols-outlined text-slate-600 group-hover:text-primary" data-icon="play_arrow">play_arrow</span>
+</button>
+</div>
+<div class="mt-8 p-4 bg-primary/5 border border-primary/10">
+<div class="text-[10px] font-mono text-primary uppercase mb-2">Simulation Status</div>
+<div class="text-xs text-on-surface leading-relaxed">No active simulations. Red Team protocols standby. Ready for deployment.</div>
+</div>
+</section>
+<!-- Sentinel Nodes Grid -->
+<section class="col-span-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-sm font-headline font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+                    Sentinel Nodes
+                </h2>
+<div class="flex gap-4 font-mono text-[10px] uppercase">
+<span class="flex items-center gap-1"><span class="w-2 h-2 bg-primary"></span> Online</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 bg-secondary"></span> Syncing</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 bg-slate-700"></span> Offline</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Node 1 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_US_01</div>
+<div class="w-2 h-2 bg-primary"></div>
+</div>
+<div class="text-lg font-bold text-on-surface mb-1">ONLINE</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Load: 12% | Lat: 24ms</div>
+</div>
+<!-- Node 2 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_EU_02</div>
+<div class="w-2 h-2 bg-primary"></div>
+</div>
+<div class="text-lg font-bold text-on-surface mb-1">ONLINE</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Load: 45% | Lat: 42ms</div>
+</div>
+<!-- Node 3 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_SG_04</div>
+<div class="w-2 h-2 bg-secondary"></div>
+</div>
+<div class="text-lg font-bold text-secondary mb-1">SYNCING</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Recovering database...</div>
+</div>
+<!-- Node 4 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_BR_01</div>
+<div class="w-2 h-2 bg-primary"></div>
+</div>
+<div class="text-lg font-bold text-on-surface mb-1">ONLINE</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Load: 08% | Lat: 128ms</div>
+</div>
+<!-- Node 5 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_JP_02</div>
+<div class="w-2 h-2 bg-slate-700"></div>
+</div>
+<div class="text-lg font-bold text-slate-700 mb-1">OFFLINE</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Maintenance mode</div>
+</div>
+<!-- Node 6 -->
+<div class="bg-surface-container-low p-4 group hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-3">
+<div class="text-[10px] font-mono text-slate-500">NODE_AU_01</div>
+<div class="w-2 h-2 bg-primary"></div>
+</div>
+<div class="text-lg font-bold text-on-surface mb-1">ONLINE</div>
+<div class="text-[9px] font-mono text-slate-500 uppercase">Load: 19% | Lat: 164ms</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-950/90 backdrop-blur-md flex justify-around items-center h-16 border-t border-slate-800/50 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-mono">DASH</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-mono">HEALTH</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-[10px] font-mono">DEFEND</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-mono">LOGS</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AEGIS | Neural Network Visualization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2d3036",
+                        "surface-container-high": "#272a30",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#32353b",
+                        "primary": "#00daf3",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#bbc6e2",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0b0e13",
+                        "primary-fixed-dim": "#00daf3",
+                        "outline-variant": "#45474b",
+                        "tertiary-fixed": "#ffdad2",
+                        "on-secondary": "#263046",
+                        "background": "#101319",
+                        "outline": "#8f9095",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#eb3700",
+                        "on-tertiary": "#621100",
+                        "on-primary-fixed": "#001f24",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "on-surface": "#e1e2ea",
+                        "secondary-fixed": "#d7e2ff",
+                        "primary-container": "#001417",
+                        "on-surface-variant": "#c6c6cb",
+                        "tertiary": "#ffb4a2",
+                        "on-secondary-container": "#adb8d3",
+                        "on-primary-container": "#00899a",
+                        "surface-bright": "#36393f",
+                        "on-tertiary-fixed": "#3c0700",
+                        "on-primary": "#00363d",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#101b30",
+                        "inverse-surface": "#e1e2ea",
+                        "primary-fixed": "#9cf0ff",
+                        "secondary": "#bbc6e2",
+                        "tertiary-container": "#290400",
+                        "surface-container": "#1d2025",
+                        "surface-container-low": "#191c21",
+                        "secondary-container": "#3e4960",
+                        "surface": "#101319",
+                        "surface-container-highest": "#32353b",
+                        "on-tertiary-fixed-variant": "#8a1d00",
+                        "on-background": "#e1e2ea",
+                        "on-secondary-fixed-variant": "#3c475d",
+                        "surface-dim": "#101319",
+                        "surface-tint": "#00daf3",
+                        "inverse-primary": "#006875"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #101319;
+            color: #e1e2ea;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neural-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 218, 243, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar Integration -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 bg-[#101319] dark:bg-[#101319] h-screen w-64 border-r border-[#191c21] shadow-[4px_0px_24px_rgba(0,218,243,0.05)] font-['Inter'] text-sm tracking-tight">
+<div class="p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-on-surface text-xs tracking-widest uppercase">SENTINEL-01</h2>
+<p class="text-[10px] text-slate-500 font-mono tracking-tighter">OPERATOR LEVEL 4</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#191c21]/50 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#191c21] text-[#00daf3] border-l-4 border-[#00daf3] transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>Neural Map</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#191c21]/50 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined" data-icon="search_insights">search_insights</span>
+<span>Investigation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#191c21]/50 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span>System Health</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#191c21]/50 transition-all duration-150 group" href="#">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+<span>Command</span>
+</a>
+</nav>
+<button class="mt-4 bg-primary text-on-primary py-3 font-headline font-bold text-xs tracking-widest hover:shadow-[0_0_12px_rgba(0,218,243,0.3)] transition-all">
+                INITIATE SCAN
+            </button>
+</div>
+<div class="mt-auto p-6 flex flex-col gap-1 border-t border-[#191c21]">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-[#191c21]/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Docs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-[#191c21]/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 flex flex-col min-w-0 bg-background relative neural-bg">
+<!-- TopNavBar Integration -->
+<header class="flex justify-between items-center px-6 w-full z-50 sticky top-0 h-16 border-b border-[#191c21] bg-[#101319] dark:bg-[#101319] tonal shift bg-[#191c21] to bg-[#101319]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#00daf3] font-headline">AEGIS</span>
+<nav class="hidden md:flex items-center gap-6 font-['Space_Grotesk'] uppercase tracking-widest text-xs">
+<a class="text-slate-500 hover:text-slate-300 transition-colors" href="#">Network</a>
+<a class="text-slate-500 hover:text-slate-300 transition-colors" href="#">Ledger</a>
+<a class="text-[#00daf3] border-b-2 border-[#00daf3] pb-4 mt-4 h-16 flex items-center" href="#">Threats</a>
+<a class="text-slate-500 hover:text-slate-300 transition-colors" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-[#191c21] px-3 py-1.5 border-b border-outline-variant/30">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="terminal">terminal</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs text-on-surface-variant font-mono w-48 uppercase" placeholder="QUERY_NEURAL_NODE..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-[#191c21] hover:text-[#00daf3] transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-[#191c21] hover:text-[#00daf3] transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<img alt="Operator Profile" class="w-6 h-6" data-alt="minimalist robotic profile avatar icon with teal accents on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOB6Qv97j81KyTJ5zFX-4glP4wcGn4thE8SARhLB9MN6neVkItRI2KA551Ca_1MgUrIsFNnB85uU_X8e0uJ7A3020GUfL5ubjWVYQZPYVjTmH4J2CI1sS137sW57XwdY-mNet0E2OkJ4EDF_As61h1dGdJ8BOD6TL0kuEskOr8izm47OlF8zLsq7_nu_QX9USY5VCSdcBdzUfnC08f2aooufYc16TPRCrnX2lIQcpJYg-T8Vqyb39cQtxlx2SyI0MPm1VXW8YM5sI"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Neural Map Canvas Section -->
+<div class="flex-1 relative overflow-hidden p-8 flex items-center justify-center">
+<!-- Map Legend / Controls Overlay -->
+<div class="absolute top-8 left-8 z-20 flex flex-col gap-4">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/30 p-4 space-y-4">
+<h3 class="font-headline font-bold text-xs tracking-widest text-primary uppercase">Active Network Status</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-8">
+<span class="text-[10px] font-mono text-slate-500">NODES</span>
+<span class="text-xs font-mono text-on-surface">12,842</span>
+</div>
+<div class="flex items-center justify-between gap-8">
+<span class="text-[10px] font-mono text-slate-500">EDGES</span>
+<span class="text-xs font-mono text-on-surface">45,109</span>
+</div>
+<div class="flex items-center justify-between gap-8">
+<span class="text-[10px] font-mono text-error">THREATS</span>
+<span class="text-xs font-mono text-error">14</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/30 p-2 flex flex-col gap-2">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high text-primary"><span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span></button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high text-primary"><span class="material-symbols-outlined" data-icon="zoom_out">zoom_out</span></button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high text-primary"><span class="material-symbols-outlined" data-icon="filter_center_focus">filter_center_focus</span></button>
+<div class="h-px bg-outline-variant/30 my-1 mx-2"></div>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-container-high text-tertiary"><span class="material-symbols-outlined" data-icon="layers">layers</span></button>
+</div>
+</div>
+<!-- Central Neural Graph Simulation (Visualized with SVG) -->
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- SVG Visualization layer -->
+<svg class="absolute top-0 left-0" height="100%" viewbox="0 0 1200 800" width="100%">
+<!-- Connections -->
+<g class="stroke-outline-variant/20 stroke-[1]">
+<line x1="600" x2="400" y1="400" y2="200"></line>
+<line x1="600" x2="800" y1="400" y2="250"></line>
+<line x1="600" x2="700" y1="400" y2="600"></line>
+<line x1="600" x2="450" y1="400" y2="550"></line>
+<!-- Red alert path -->
+<line class="stroke-error stroke-[2] opacity-60" x1="600" x2="950" y1="400" y2="450"></line>
+<line class="stroke-error stroke-[2] opacity-60" x1="950" x2="1050" y1="450" y2="350"></line>
+</g>
+<!-- Nodes -->
+<!-- Center Node -->
+<circle class="fill-primary shadow-[0_0_15px_rgba(0,218,243,0.5)]" cx="600" cy="400" r="12"></circle>
+<circle class="fill-primary/10 animate-pulse" cx="600" cy="400" r="24"></circle>
+<!-- Peripheral Nodes -->
+<circle class="fill-surface-container-highest stroke-primary/40 stroke-2" cx="400" cy="200" r="6"></circle>
+<circle class="fill-surface-container-highest stroke-primary/40 stroke-2" cx="800" cy="250" r="6"></circle>
+<circle class="fill-surface-container-highest stroke-primary/40 stroke-2" cx="700" cy="600" r="6"></circle>
+<circle class="fill-surface-container-highest stroke-primary/40 stroke-2" cx="450" cy="550" r="6"></circle>
+<!-- Alert Nodes -->
+<circle class="fill-error shadow-[0_0_20px_rgba(255,180,171,0.6)]" cx="950" cy="450" r="8"></circle>
+<circle class="fill-error/80" cx="1050" cy="350" r="6"></circle>
+</svg>
+<!-- Interactive Labels -->
+<div class="absolute top-[380px] left-[620px] bg-surface-container p-2 border-l-2 border-primary">
+<span class="text-[10px] font-mono text-primary font-bold uppercase tracking-widest">CENTRAL_GATEWAY</span>
+<p class="text-[9px] text-slate-500 font-mono">ID: 0x8F2A...391</p>
+</div>
+<div class="absolute top-[460px] left-[965px] bg-surface-container p-2 border-l-2 border-error">
+<span class="text-[10px] font-mono text-error font-bold uppercase tracking-widest">ANOMALY_0492</span>
+<p class="text-[9px] text-slate-500 font-mono">STRENGTH: 94% CRITICAL</p>
+</div>
+</div>
+<!-- Right Inspector Side Panel -->
+<aside class="absolute top-0 right-0 h-full w-[400px] bg-surface-container-low/95 backdrop-blur-2xl border-l border-outline-variant/30 transform transition-transform duration-500 translate-x-0 z-30">
+<div class="p-6 h-full flex flex-col gap-6 overflow-y-auto">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline font-bold text-lg text-on-surface tracking-tight uppercase">Node Inspector</h2>
+<p class="text-[10px] text-slate-500 font-mono mt-1">SELECTION: ADDR_0XF4E9281...12B</p>
+</div>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="close">close</span>
+</button>
+</div>
+<!-- Account Metadata -->
+<div class="bg-surface-container-lowest p-5 border-l-4 border-error">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-error/10 border border-error/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div>
+<div class="text-xs font-headline font-bold text-error tracking-widest uppercase">FRAUD_DETECTION_POSITIVE</div>
+<div class="text-[10px] font-mono text-slate-500 mt-0.5">High velocity withdrawal sequence</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="text-[9px] font-mono text-slate-500 block uppercase">Risk Score</span>
+<span class="text-lg font-headline font-bold text-error">94.8</span>
+</div>
+<div>
+<span class="text-[9px] font-mono text-slate-500 block uppercase">Trust Level</span>
+<span class="text-lg font-headline font-bold text-on-surface">REJECTED</span>
+</div>
+</div>
+</div>
+<!-- Connection Strength -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] font-headline font-bold text-on-surface-variant tracking-widest uppercase">Connectivity Matrix</h3>
+<span class="text-[9px] text-primary font-mono">STABLE_RELATIONS</span>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-500">Central Hub Affinity</span>
+<span class="text-on-surface">12%</span>
+</div>
+<div class="h-1 bg-surface-container-highest w-full">
+<div class="h-full bg-primary w-[12%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-500">Peer Interaction Density</span>
+<span class="text-on-surface">88%</span>
+</div>
+<div class="h-1 bg-surface-container-highest w-full">
+<div class="h-full bg-error w-[88%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions -->
+<div class="space-y-4 flex-1">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] font-headline font-bold text-on-surface-variant tracking-widest uppercase">Ledger Stream</h3>
+<button class="text-[9px] text-primary font-mono hover:underline">VIEW ALL</button>
+</div>
+<div class="space-y-2">
+<!-- Transaction Item -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high p-3 transition-colors border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-1">
+<span class="text-[10px] font-mono text-on-surface">OUTBOUND_0x23...A1</span>
+<span class="text-[10px] font-mono text-error font-bold">-4.28 BTC</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[9px] font-mono text-slate-500 italic">2023.10.27 | 14:02:11</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+<div class="group bg-surface-container-low hover:bg-surface-container-high p-3 transition-colors border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-1">
+<span class="text-[10px] font-mono text-on-surface">INBOUND_MIXER_EXT</span>
+<span class="text-[10px] font-mono text-primary font-bold">+12.00 BTC</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[9px] font-mono text-slate-500 italic">2023.10.27 | 13:45:59</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+<div class="group bg-surface-container-low hover:bg-surface-container-high p-3 transition-colors border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-1">
+<span class="text-[10px] font-mono text-on-surface">QUERY_VALIDATION</span>
+<span class="text-[10px] font-mono text-on-surface-variant font-bold">0.00 BTC</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[9px] font-mono text-slate-500 italic">2023.10.27 | 12:30:04</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-4 grid grid-cols-2 gap-3 border-t border-outline-variant/30">
+<button class="bg-surface-container-high text-on-surface py-3 font-headline font-bold text-[10px] tracking-widest hover:bg-surface-bright transition-all">
+                            FLAG NODE
+                        </button>
+<button class="bg-error text-on-error py-3 font-headline font-bold text-[10px] tracking-widest hover:brightness-110 transition-all">
+                            ISOLATE WALLET
+                        </button>
+</div>
+</div>
+</aside>
+</div>
+<!-- System Status Footer Overlay (Asymmetric) -->
+<div class="absolute bottom-8 left-8 right-[432px] pointer-events-none">
+<div class="flex gap-4 items-end justify-between">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/30 p-3 pointer-events-auto max-w-xs">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<span class="text-[10px] font-headline font-bold tracking-widest text-primary uppercase">Engine Active</span>
+</div>
+<p class="text-[9px] text-slate-500 font-mono leading-relaxed">Processing real-time neural weights for the Sovereign Cluster. All nodes participating in validation consensus. Throughput: 14.2k eps.</p>
+</div>
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/30 p-2 flex gap-4 pointer-events-auto">
+<div class="flex flex-col px-2">
+<span class="text-[8px] font-mono text-slate-500 uppercase">Latency</span>
+<span class="text-xs font-mono text-primary">14ms</span>
+</div>
+<div class="w-px h-full bg-outline-variant/30"></div>
+<div class="flex flex-col px-2">
+<span class="text-[8px] font-mono text-slate-500 uppercase">Stability</span>
+<span class="text-xs font-mono text-primary">99.98%</span>
+</div>
+<div class="w-px h-full bg-outline-variant/30"></div>
+<div class="flex flex-col px-2">
+<span class="text-[8px] font-mono text-slate-500 uppercase">Protocol</span>
+<span class="text-xs font-mono text-on-surface">AEG-v4.2</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Integration (Contextual - Only on Home/Map) -->
+<button class="fixed bottom-8 right-[432px] w-14 h-14 bg-primary text-on-primary flex items-center justify-center shadow-[0_0_20px_rgba(0,218,243,0.4)] hover:scale-110 transition-all duration-300 z-50">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</button>
+</body></html>

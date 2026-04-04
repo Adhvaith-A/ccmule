@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "tertiary-fixed": "#ffdad2",
+                  "on-background": "#e1e2ea",
+                  "on-tertiary": "#621100",
+                  "on-secondary": "#263046",
+                  "inverse-primary": "#006875",
+                  "surface-container": "#1d2025",
+                  "on-tertiary-container": "#eb3700",
+                  "on-secondary-fixed": "#101b30",
+                  "on-primary-container": "#00899a",
+                  "outline-variant": "#45474b",
+                  "tertiary-fixed-dim": "#ffb4a2",
+                  "surface-tint": "#00daf3",
+                  "surface-container-lowest": "#0b0e13",
+                  "primary-container": "#001417",
+                  "primary": "#00daf3",
+                  "inverse-surface": "#e1e2ea",
+                  "secondary-fixed-dim": "#bbc6e2",
+                  "on-secondary-fixed-variant": "#3c475d",
+                  "error-container": "#93000a",
+                  "tertiary": "#ffb4a2",
+                  "surface-dim": "#101319",
+                  "on-primary": "#00363d",
+                  "on-error": "#690005",
+                  "on-surface": "#e1e2ea",
+                  "error": "#ffb4ab",
+                  "on-primary-fixed-variant": "#004f58",
+                  "background": "#101319",
+                  "surface-container-high": "#272a30",
+                  "surface-container-low": "#191c21",
+                  "on-secondary-container": "#adb8d3",
+                  "secondary-fixed": "#d7e2ff",
+                  "primary-fixed": "#9cf0ff",
+                  "on-error-container": "#ffdad6",
+                  "on-primary-fixed": "#001f24",
+                  "surface-variant": "#32353b",
+                  "secondary": "#bbc6e2",
+                  "on-surface-variant": "#c6c6cb",
+                  "secondary-container": "#3e4960",
+                  "inverse-on-surface": "#2d3036",
+                  "tertiary-container": "#290400",
+                  "primary-fixed-dim": "#00daf3",
+                  "on-tertiary-fixed": "#3c0700",
+                  "outline": "#8f9095",
+                  "on-tertiary-fixed-variant": "#8a1d00",
+                  "surface-container-highest": "#32353b",
+                  "surface-bright": "#36393f",
+                  "surface": "#101319"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0px",
+                  "lg": "0px",
+                  "xl": "0px",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Space Grotesk"],
+                  "body": ["Inter"],
+                  "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(29, 32, 37, 0.7);
+      backdrop-filter: blur(20px);
+    }
+    .node-pulse {
+      box-shadow: 0 0 10px rgba(0, 218, 243, 0.4);
+    }
+    .risk-pulse {
+      box-shadow: 0 0 12px rgba(255, 180, 162, 0.5);
+    }
+    /* Simple topography line decoration */
+    .topo-lines {
+      background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar Navigation Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 w-full border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-xl shadow-[0_0_15px_rgba(0,218,243,0.05)]">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold uppercase tracking-widest text-cyan-400 font-['Space_Grotesk'] tracking-tight">AEGIS</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-['Space_Grotesk'] tracking-tight hover:text-cyan-300 hover:bg-white/5 transition-all text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Live Feed</a>
+<a class="font-['Space_Grotesk'] tracking-tight hover:text-cyan-300 hover:bg-white/5 transition-all text-slate-400 font-mono text-xs uppercase" href="#">Alerts</a>
+<a class="font-['Space_Grotesk'] tracking-tight hover:text-cyan-300 hover:bg-white/5 transition-all text-slate-400 font-mono text-xs uppercase" href="#">Protocols</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-cyan-400 transition-colors">notifications</button>
+<button class="material-symbols-outlined text-slate-400 hover:text-cyan-400 transition-colors">settings</button>
+<div class="h-8 w-8 bg-surface-container-highest border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">account_circle</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar Navigation Shell -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-900 flex flex-col py-4 border-r border-slate-800/50 z-40">
+<div class="px-6 mb-8">
+<h2 class="font-mono uppercase text-[11px] text-cyan-400 tracking-wider">NODE_SENTINEL_01</h2>
+<p class="font-mono uppercase text-[9px] text-slate-500">Level 4 Clearance</p>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-6 py-3 font-mono uppercase text-[11px] transition-colors duration-150 bg-cyan-400/10 text-cyan-400 border-r-2 border-cyan-400" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+            Dashboard
+          </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 font-mono uppercase text-[11px] transition-colors duration-150 text-slate-500 hover:bg-slate-800 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-lg">hub</span>
+            Neural Map
+          </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 font-mono uppercase text-[11px] transition-colors duration-150 text-slate-500 hover:bg-slate-800 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-lg">security</span>
+            Investigation
+          </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 font-mono uppercase text-[11px] transition-colors duration-150 text-slate-500 hover:bg-slate-800 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+            System Health
+          </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-6 py-3 font-mono uppercase text-[11px] transition-colors duration-150 text-slate-500 hover:bg-slate-800 hover:text-slate-200" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+            Archive
+          </a>
+</li>
+</ul>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-primary py-3 text-on-primary font-mono text-[11px] font-bold tracking-widest hover:shadow-[0_0_15px_rgba(0,218,243,0.4)] transition-all">
+        DEPLOY SCAN
+      </button>
+<div class="pt-4 border-t border-slate-800/50 space-y-2">
+<div class="flex items-center gap-2 font-mono text-[10px] text-green-400">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+          Status: Optimal
+        </div>
+<div class="flex items-center gap-2 font-mono text-[10px] text-slate-500 hover:text-slate-200 cursor-pointer">
+<span class="material-symbols-outlined text-xs">help</span>
+          Support
+        </div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface-dim topo-lines">
+<!-- Metrics Header -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-0 border-b border-outline-variant/10">
+<div class="p-6 border-r border-outline-variant/10 hover:bg-surface-container-low transition-colors group">
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">High-Risk Node Clusters</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-tertiary">14</span>
+<span class="text-xs text-error font-mono font-bold">+2.4%</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container">
+<div class="h-full bg-tertiary w-3/4"></div>
+</div>
+</div>
+<div class="p-6 border-r border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Mule Velocity</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-primary">842</span>
+<span class="text-xs text-on-surface-variant font-mono">REQ/SEC</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container">
+<div class="h-full bg-primary w-1/2"></div>
+</div>
+</div>
+<div class="p-6 border-r border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Sovereign Data Integrity</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">99.98</span>
+<span class="text-xs text-on-surface-variant font-mono">%</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container">
+<div class="h-full bg-on-surface w-full"></div>
+</div>
+</div>
+<div class="p-6 hover:bg-surface-container-low transition-colors">
+<p class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Avg Mitigation Time</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-secondary-container">1.42</span>
+<span class="text-xs text-on-surface-variant font-mono">SEC</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-container">
+<div class="h-full bg-secondary-container w-1/4"></div>
+</div>
+</div>
+</section>
+<!-- Main Workspace: Asymmetric Layout -->
+<div class="flex h-[calc(100vh-210px)]">
+<!-- Central Neural Cluster View -->
+<section class="flex-grow relative overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+<!-- Abstract Topology visualization container -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 border border-primary/20 rounded-full animate-pulse"></div>
+<div class="absolute top-1/2 left-1/3 w-[500px] h-[500px] border border-tertiary/10 rounded-full"></div>
+<div class="absolute -bottom-10 -right-10 w-[600px] h-[600px] border border-primary/5 rounded-full"></div>
+</div>
+<div class="relative w-full h-full p-8 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface">Neural Cluster View</h3>
+<p class="font-mono text-[10px] text-on-surface-variant">NODE_TOPOLOGY_0x8842 - REALTIME SYNCHRONIZATION</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-3 py-1 font-mono text-[9px] border border-outline-variant/30 hover:border-primary transition-colors">2D GRAPH</button>
+<button class="bg-primary/20 text-primary px-3 py-1 font-mono text-[9px] border border-primary/50">3D TOPOLOGY</button>
+</div>
+</div>
+<!-- The Graph Area -->
+<div class="flex-grow relative">
+<!-- Node Cluster 1 (Safe) -->
+<div class="absolute top-1/4 left-1/4 flex flex-col items-center">
+<div class="w-4 h-4 bg-primary node-pulse rotate-45 mb-2"></div>
+<div class="absolute -top-12 -left-12 flex flex-col gap-1">
+<span class="font-mono text-[8px] bg-primary/10 text-primary px-1">CLSTR_MAIN</span>
+<span class="font-mono text-[8px] text-slate-500">REL_0.92</span>
+</div>
+<!-- Connector lines mockup with SVG -->
+<svg class="absolute top-2 left-2 w-48 h-32 overflow-visible pointer-events-none">
+<line stroke="rgba(0, 218, 243, 0.2)" stroke-width="1" x1="0" x2="150" y1="0" y2="100"></line>
+<line stroke="rgba(0, 218, 243, 0.2)" stroke-width="1" x1="0" x2="-80" y1="0" y2="150"></line>
+</svg>
+</div>
+<!-- Node Cluster 2 (Risk) -->
+<div class="absolute top-1/2 right-1/4 flex flex-col items-center">
+<div class="w-6 h-6 bg-tertiary risk-pulse rotate-45 mb-2"></div>
+<div class="absolute -top-14 -right-20 flex flex-col gap-1 items-end">
+<span class="font-mono text-[8px] bg-tertiary/10 text-tertiary px-1">SUSP_GRAVITY_X4</span>
+<span class="font-mono text-[8px] text-error font-bold">ANOMALY_88%</span>
+</div>
+<svg class="absolute top-3 left-3 w-64 h-64 overflow-visible pointer-events-none">
+<line stroke="rgba(255, 180, 162, 0.3)" stroke-dasharray="4" stroke-width="2" x1="0" x2="-200" y1="0" y2="-150"></line>
+<line stroke="rgba(255, 180, 162, 0.2)" stroke-width="1" x1="0" x2="-200" y1="0" y2="100"></line>
+</svg>
+</div>
+<!-- More Scattered Nodes -->
+<div class="absolute bottom-1/4 left-1/2 w-2 h-2 bg-slate-600 rotate-45"></div>
+<div class="absolute top-1/3 right-1/3 w-3 h-3 bg-primary/40 rotate-45"></div>
+<div class="absolute top-3/4 right-1/2 w-2 h-2 bg-slate-600 rotate-45"></div>
+<!-- HUD Elements -->
+<div class="absolute bottom-4 right-4 bg-surface-container-low/80 p-4 border border-outline-variant/20 glass-panel">
+<div class="space-y-3">
+<div>
+<p class="font-mono text-[9px] text-slate-500 mb-1">MAPPING DENSITY</p>
+<div class="flex gap-1">
+<div class="w-1 h-3 bg-primary"></div>
+<div class="w-1 h-3 bg-primary"></div>
+<div class="w-1 h-3 bg-primary"></div>
+<div class="w-1 h-3 bg-primary/20"></div>
+<div class="w-1 h-3 bg-primary/20"></div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary"></div>
+<span class="font-mono text-[9px] text-on-surface">LEGITIMATE</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-tertiary"></div>
+<span class="font-mono text-[9px] text-on-surface">ANOMALY</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side Panel: Real-time Neural Log Feed -->
+<aside class="w-80 bg-surface-container border-l border-outline-variant/10 flex flex-col">
+<div class="p-4 border-b border-outline-variant/10 bg-surface-container-high/50">
+<h4 class="font-headline text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+            Real-time Neural Log Feed
+          </h4>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-primary">14:22:04</span>
+<span class="font-mono text-[8px] text-slate-600">ID_4122</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface group-hover:text-primary transition-colors">Node-412 sync complete</p>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-tertiary">14:21:58</span>
+<span class="font-mono text-[8px] text-slate-600">ID_9811</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface">Anomaly detected in cluster_US_East</p>
+<p class="font-mono text-[9px] text-error">High risk weighting applied (0.88)</p>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-primary">14:21:30</span>
+<span class="font-mono text-[8px] text-slate-600">ID_0045</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface">Cross-border verification: HKG -&gt; SGP</p>
+<p class="font-mono text-[9px] text-on-surface-variant italic">Latency: 42ms | Validated</p>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-slate-400">14:20:12</span>
+<span class="font-mono text-[8px] text-slate-600">SYS_MAIN</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface-variant">Heuristic re-calculation: Batch 98 initiated</p>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-tertiary">14:19:44</span>
+<span class="font-mono text-[8px] text-slate-600">ID_4431</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface">Rapid sequence detected: Node-889</p>
+<div class="flex gap-1 mt-1">
+<span class="px-1 bg-tertiary/20 text-tertiary font-mono text-[8px]">MULE_VELOCITY_H</span>
+</div>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-1">
+<span class="font-mono text-[9px] text-primary">14:18:02</span>
+<span class="font-mono text-[8px] text-slate-600">ID_1229</span>
+</div>
+<p class="font-mono text-[10px] text-on-surface">Protocol Alpha updated by admin_01</p>
+<div class="mt-1 h-[1px] w-full bg-outline-variant/5"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex gap-2">
+<div class="flex-grow bg-surface-container-high h-8 flex items-center px-3">
+<span class="font-mono text-[10px] text-slate-500">&gt; SYSTEM_CMD_</span>
+</div>
+<button class="bg-outline-variant/20 px-2 material-symbols-outlined text-sm">send</button>
+</div>
+</div>
+</aside>
+</div>
+<!-- Bottom Section: Active Node Investigations Table -->
+<section class="h-[210px] border-t border-outline-variant/20 bg-surface-container-low overflow-hidden">
+<div class="flex items-center justify-between px-6 py-3 border-b border-outline-variant/10 bg-surface-container">
+<h3 class="font-headline text-xs font-bold uppercase tracking-widest text-on-surface">Active Node Investigations</h3>
+<button class="font-mono text-[10px] text-primary hover:underline">EXPORT LOGS (CSV)</button>
+</div>
+<div class="overflow-x-auto h-full">
+<table class="w-full text-left font-mono text-[10px]">
+<thead>
+<tr class="bg-surface-container-high/30 text-on-surface-variant uppercase tracking-tighter">
+<th class="px-6 py-2 font-medium">Node ID</th>
+<th class="px-6 py-2 font-medium">Risk Factor</th>
+<th class="px-6 py-2 font-medium">Involved Cluster</th>
+<th class="px-6 py-2 font-medium">Movement Gravity</th>
+<th class="px-6 py-2 font-medium">Time Escalated</th>
+<th class="px-6 py-2 font-medium">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-6 py-3 text-on-surface font-bold">NODE_X_4492</td>
+<td class="px-6 py-3">
+<span class="bg-error-container text-error px-2 py-0.5 border border-error/20">0.94 CRITICAL</span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant">CLSTR_SOUTH_OFFSHORE</td>
+<td class="px-6 py-3">
+<div class="w-24 h-1.5 bg-surface-container relative">
+<div class="absolute left-0 h-full bg-tertiary w-4/5"></div>
+</div>
+</td>
+<td class="px-6 py-3 text-slate-500">14:02:11</td>
+<td class="px-6 py-3">
+<button class="text-primary opacity-0 group-hover:opacity-100 uppercase font-bold text-[9px] tracking-widest transition-opacity">ISOLATE</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-6 py-3 text-on-surface font-bold">NODE_X_1102</td>
+<td class="px-6 py-3">
+<span class="bg-tertiary-container text-tertiary px-2 py-0.5 border border-tertiary/20">0.72 ELEVATED</span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant">CLSTR_US_NEUTRAL</td>
+<td class="px-6 py-3">
+<div class="w-24 h-1.5 bg-surface-container relative">
+<div class="absolute left-0 h-full bg-secondary-container w-1/3"></div>
+</div>
+</td>
+<td class="px-6 py-3 text-slate-500">14:05:44</td>
+<td class="px-6 py-3">
+<button class="text-primary opacity-0 group-hover:opacity-100 uppercase font-bold text-[9px] tracking-widest transition-opacity">ISOLATE</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors cursor-pointer group">
+<td class="px-6 py-3 text-on-surface font-bold">NODE_X_8820</td>
+<td class="px-6 py-3">
+<span class="bg-primary-container text-primary px-2 py-0.5 border border-primary/20">0.45 WATCHLIST</span>
+</td>
+<td class="px-6 py-3 text-on-surface-variant">CLSTR_EUR_RETAIL</td>
+<td class="px-6 py-3">
+<div class="w-24 h-1.5 bg-surface-container relative">
+<div class="absolute left-0 h-full bg-secondary-container w-1/5"></div>
+</div>
+</td>
+<td class="px-6 py-3 text-slate-500">14:12:01</td>
+<td class="px-6 py-3">
+<button class="text-primary opacity-0 group-hover:opacity-100 uppercase font-bold text-[9px] tracking-widest transition-opacity">ISOLATE</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Notification Overlay (HUD Style) -->
+<div class="fixed bottom-6 right-6 z-50">
+<div class="bg-surface-container-highest/90 border border-tertiary/30 p-4 glass-panel max-w-xs shadow-2xl">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg">warning</span>
+<div>
+<h5 class="font-headline text-xs font-bold text-on-surface uppercase mb-1">Protocol Warning</h5>
+<p class="font-mono text-[10px] text-on-surface-variant mb-3">Mule velocity in CLSTR_SOUTH exceeds threshold Alpha by 12%.</p>
+<div class="flex gap-2">
+<button class="flex-grow bg-tertiary text-on-tertiary font-mono text-[9px] py-1 font-bold">AUTHORIZE BLOCK</button>
+<button class="px-3 bg-surface-container-high font-mono text-[9px] py-1 text-on-surface-variant hover:text-on-surface transition-colors">DISMISS</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>
