@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   FINOVA AEGIS // Enterprise Intelligence Platform
+   VECTRAZE // Enterprise Intelligence Platform
    Main Application — WebSocket + D3 Force Graph + UI Controllers
    ══════════════════════════════════════════════════════════════════════ */
 
